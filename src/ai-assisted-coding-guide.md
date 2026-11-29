@@ -28,7 +28,7 @@ Using AI is like delegating work to a junior team member. It can move fast and p
 - **Explaining unfamiliar code:** "What does this function do?" is a great use of AI.
 - **Brainstorming approaches:** "What are three ways I could structure this migration?" - then evaluate each with your own judgment. Note that LLMs tend to be agreeable and may affirm your framing. Phrase questions in a neutral way, and be aware the response may not surface all options.
 - **Drafting documentation:** Let AI produce a first pass, then rewrite it in your own words to ensure accuracy.
-- **Debugging assistance:** Paste an error message and ask for possible causes. Verify before applying.
+- **Debugging assistance:** Paste an error message and ask for possible causes. Verify before applying. AI often patches the symptom (a retry, a longer timeout, a null check) rather than the cause. If you cannot explain the root cause in a sentence or two, the fix is not done.
 - **Refactoring suggestions:** AI can suggest cleaner patterns. If you only need a small refactor, be explicit about scope - AI has a tendency toward mission creep, and a tightly scoped request can expand quickly if you're not specific.
 - **Splitting PRs into smaller chunks:** Sometimes PRs (particularly those produced by LLMs) can be far too large to properly review. AI can suggest a logical division of code into separate PRs / commits, allowing for easier human review.
 
