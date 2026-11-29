@@ -60,7 +60,7 @@ Prompts sent to proprietary AI services may be stored or reused. Pasting sensiti
 
 Research published in _Nature Scientific Reports_ highlights the cybersecurity risks inherent in AI-generated code, including injection vulnerabilities, insecure templates, and insufficient input validation [2]. Agents themselves are also now a target: prompt injection through connected tooling is increasingly common [31], and coding agents account for the majority of reported agentic AI security incidents [32].
 
-LLMs are exceptional tools for discovering security vulnerabilities in code [33], but be especially careful using them while investigating an undisclosed vulnerability, since prompts describing it may be stored, exposed, or later discoverable, creating a disclosure risk for the organizations maintaining the affected software. Chat logs carry no legal privilege and can be obtained in litigation, as shown when a US court ordered OpenAI to produce 20 million user conversations [30].
+LLMs are exceptional tools for discovering security vulnerabilities in code [33], but be especially careful using them while investigating an undisclosed vulnerability, since prompts describing it may be stored, exposed, or later discoverable, creating a disclosure risk for the organizations maintaining the affected software. Chat logs carry no legal privilege and can be obtained in litigation, as shown when a US court ordered OpenAI to produce 20 million user conversations [30]. Providers also screen chats and use the data however they like: Anthropic has been known to report users to the police, and keep track of protest organizing to benefit their execs [66].
 
 **Mitigation approaches:**
 
@@ -145,13 +145,22 @@ Connectivity and access are not automatically benefits. Scholars of digital colo
 
 ### 1.7 Economic and Financial Risk
 
-Depending on AI tools is also a financial bet. Proprietary LLM pricing is volatile, models are deprecated with little notice, and current prices are widely believed to be subsidised by investor capital. The Bank for International Settlements warns that an AI investment bust, opaque circular financing between AI firms, and record debt levels are interlocking risks to the wider financial system [48]. The externalities are already visible: AI datacenter demand has driven severe global memory price rises, with DRAM contract prices up around 60% in a single quarter of 2026 [49], raising hardware costs for organizations and communities that never touch an LLM. For humanitarian organizations, supplier dependence can also put neutrality at risk: a provider bought by a company linked to a party in a conflict may undermine community trust [63].
+Depending on AI tools is also a financial bet. Proprietary LLM pricing is volatile, models are deprecated with little notice, and current prices are widely believed to be subsidised by investor capital. The Bank for International Settlements warns that an AI investment bust, opaque circular financing between AI firms, and record debt levels are interlocking risks to the wider financial system [48]. The externalities are already visible: AI datacenter demand has driven severe global memory price rises, with DRAM contract prices up around 60% in a single quarter of 2026 [49], raising hardware costs for organizations and communities that never touch an LLM.
 
 **Mitigation approaches:**
 
 - Avoid hard dependencies on a single provider, and keep workflows functional without AI.
 - Preference open models that can be self-hosted if provider pricing changes.
 - Budget for rising hardware costs affecting both you and your partners.
+
+### 1.8 Provider Conduct and Neutrality
+
+Choosing a provider is also choosing who you fund and who you are associated with. For humanitarian organizations, this can put neutrality at risk: a provider bought by a company linked to a party in a conflict may undermine community trust [63]. The same applies to a provider whose services are used by a party to a conflict. For example, in 2025 Microsoft discovered that an Israeli military unit was using their services for mass surveillance of civilians [65].
+
+**Mitigation approaches:**
+
+- Before adopting a provider, check who owns it and who its government and military customers are, and review this when either changes.
+- Where neutrality matters, prefer open models you can self-host.
 
 ---
 
@@ -168,6 +177,8 @@ The LLVM Project introduced the concept of an "extractive contribution" - one wh
 Daniel Stenberg, maintainer of curl, canceled the project's bug bounty program after AI-generated reports flooded his seven-person security team - fewer than one in twenty turned out to be real bugs. Yet in the same period, an AI security startup used AI well and found all 12 zero-day vulnerabilities in a recent OpenSSL security release, some hiding for over 25 years [7]. The difference was not whether AI was used. It was expertise and intent behind the contributions. Further to this point, a study of agent-assisted pull requests on Github showed hand-written PRs are more frequently trusted and merged, with agent-assited PRs having a near 50% chance of needing reviewer revisions [52].
 
 AI-generated code also frequently reinvents the wheel - producing custom implementations rather than leveraging well-tested community libraries. This creates fragmentation and shifts maintenance burden onto the ecosystem [8]. Repository data bears this out: an analysis of 623 million code changes found code reuse falling by a third, refactoring dropping from 21% to under 4% of changed lines, and duplicated code blocks up 81% since AI assistance became widespread [53].
+
+LLMs further pressure the teams of open-source and open-data projects through associated cost and management of bot scraping, which can make up the greater proportion of the most expensive traffic (Wikimedia is a good example [64]).
 
 **Mitigation: review discipline and contribution hygiene.** Good engineering practice matters more than ever. Organizations should formalize policies addressing AI in contributions. For practical guidance, see [Working with AI Tools as a Developer](/ai-assisted-coding-guide/) and [Repo Checklist](/managing-ai-contributions/).
 
@@ -353,6 +364,9 @@ This framework is intended as a starting point for consultation among NGOs, civi
 61. [Open Source AI Contribution Policies (community-maintained).](https://github.com/melissawm/open-source-ai-contribution-policies)
 62. Python Developer's Guide. [Guidelines for using AI tools.](https://devguide.python.org/getting-started/ai-tools/)
 63. McElhinney, H., Mazumder, A., Tjalve, M., Madigan, S. & Spencer, S. (2026). [SAFE AI: A Governance Framework for Humanitarians using AI (v1.2).](https://doi.org/10.5281/zenodo.22080937) CDAC Network. See also [SAFE AI Tools and Guidance (v1.2).](https://doi.org/10.5281/zenodo.22079930)
+64. Mueller, B., Danis, C. & Lavagetto, G. (2025). [How Crawlers Impact the Operations of the Wikimedia Projects.](https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/) Wikimedia Foundation.
+65. Smith, B. (2025). [Update on Ongoing Microsoft Review.](https://blogs.microsoft.com/on-the-issues/2025/09/25/update-on-ongoing-microsoft-review/) Microsoft.
+66. Boguslaw, D. (2026). [Anthropic Is Building a Predictive Surveillance System to Monitor Activists.](https://prospect.org/2026/09/09/anthropic-artificial-intelligence-surveillance-system-monitor-activists/) The American Prospect.
 
 [1]: https://x.com/karpathy/status/2019137879310836075 "Karpathy, A. (2025–2026). From 'vibe coding' to 'agentic engineering.'"
 [2]: https://www.nature.com/articles/s41598-025-34350-3 "Nature Scientific Reports (2026). Cybersecurity risks in AI-generated code."
@@ -417,6 +431,9 @@ This framework is intended as a starting point for consultation among NGOs, civi
 [61]: https://github.com/melissawm/open-source-ai-contribution-policies "Open Source AI Contribution Policies."
 [62]: https://devguide.python.org/getting-started/ai-tools/ "Python Developer's Guide: Guidelines for using AI tools."
 [63]: https://doi.org/10.5281/zenodo.22080937 "SAFE AI: A Governance Framework for Humanitarians using AI."
+[64]: https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/ "How crawlers impact the operations of the Wikimedia projects."
+[65]: https://blogs.microsoft.com/on-the-issues/2025/09/25/update-on-ongoing-microsoft-review/ "Update on ongoing Microsoft review."
+[66]: https://prospect.org/2026/09/09/anthropic-artificial-intelligence-surveillance-system-monitor-activists/ "Anthropic Is Building a Predictive Surveillance System to Monitor Activists."
 
 ## Additional Sources
 
@@ -481,6 +498,6 @@ tCO₂e = kWh_total × (gCO₂/kWh / 1000 / 1000)
 - **This does not offset emissions made, nor negate your personal responsibility to reduce your footprint**.
 - However, considering how uncommon this type of donation is (for corporate entities that typically do not care much), it could be argued that this is an acceptable mitigation strategy at this scale, by proxy.
 - Let's add another fudge factor of 100x to account for additional uncertainties: model used, frequency of use, and inaccuracies in various approximations. This gives us a nicely pessimistic estimate of ~2.3 tCO₂.
-- This 100x factor is a deliberate margin of safety, not an emissions estimate: the unmultiplied proxy cost is only a few dollars per year, and good-faith critics argue that multipliers like this overstate the real footprint [36]. We keep it because it also stands in for training amortisation and for costs we cannot price here.
+- This 100x factor is a deliberate margin of safety, not an emissions estimate: the unmultiplied proxy cost is only a few dollars per year, and good-faith critics argue that multipliers like this overstate the real footprint [36]. We keep it because its also a proxy for training amortisation, the emissions from manufacturing GPUs and servers, and other costs we cannot price here.
 
 Recommendation: **~23 USD donation per month**, for a team of 5 devs using LLM assistance.
