@@ -14,7 +14,7 @@ description: What every repo needs to handle AI contributions responsibly.
 
 ### 1. `AGENTS.md` in repo root
 
-This file is read by AI coding agents (Copilot, Claude Code, Cursor, etc.) when they work on your codebase. It tells the AI what your standards are, what's off-limits, and how to behave. Think of it as onboarding instructions - but for machines.
+This file is read by AI coding agents (Copilot, Claude Code, Cursor, etc.) when they work on your codebase. It tells the AI what your standards are and boundaries to respect. Think of it as dev onboarding instructions, but for machines.
 
 **What to include:**
 
@@ -30,7 +30,9 @@ This file is read by AI coding agents (Copilot, Claude Code, Cursor, etc.) when 
 - Commit message conventions
 - A reminder that the human is accountable
 
-Keep it under 200 lines. AI context windows are finite - concise beats comprehensive.
+Keep it under 200 lines. AI context windows are finite, so try to be concise.
+
+General coding rules that apply to every repo can live in shared [agent skills](https://agentskills.io) that developers install locally, keeping `AGENTS.md` for project-specific detail. An example can be found [here][agent-skills-example].
 
 ### 2. AI section in `CONTRIBUTING.md`
 
@@ -233,6 +235,7 @@ Optionally, add `ai-level-0` to `ai-level-5` labels to quickly surface this info
 [gitleaks]: https://github.com/gitleaks/gitleaks
 [scancode]: https://github.com/aboutcode-org/scancode-toolkit
 [contributor-agreement-example]: https://github.com/hotosm/field-tm/blob/dev/.github/workflows/contribution-agreement.yml
+[agent-skills-example]: https://github.com/hotosm/agent-skills
 [madr]: https://adr.github.io/madr/
 [visidata]: https://www.visidata.org/blog/2026/ai/
 [disclosure-penalty]: https://doi.org/10.1016/j.obhdp.2024.104405
