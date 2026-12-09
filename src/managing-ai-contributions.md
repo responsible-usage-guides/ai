@@ -208,6 +208,7 @@ Optionally, add `ai-level-0` to `ai-level-5` labels to quickly surface this info
 - Review for the same signs described in [Identifying AI-assisted Code](#8-identifying-ai-assisted-code).
 - A declared level 5 is a request to review work nobody has read. Send it back before reading the diff, and thank the contributor for declaring it.
 - Use a standard response for non-compliant PRs (template below).
+- For every bug report, ask how it can be reproduced: e.g. a failing test or minimal set of commands to run. AI finds real bugs but also confidently describes ones that do not exist, and a reproduction is the cheapest way to tell them apart. For issues found by code analysis, ask for the file, lines and reasoning. The [draft AI guidelines proposed for Eclipse Zenoh][zenoh-guidelines] set this out well.
 - If a contributor cannot answer basic questions about their code, the PR is not ready.
 - If a contributor intentionally breaks rules laid out in the provided AI contribution policy, they may be subject to a 'ban' on future submissions (in the worst case, it is possible to block someone from interacting with organization or personal account repos).
 - To measure AI's impact on your maintainers, track review time and outcomes rather than contribution counts. Most community health metrics [predate AI-speed contributions][chaoss-metrics] and now mostly measure how susceptible a project is to AI-assisted abuse.
@@ -245,3 +246,4 @@ Optionally, add `ai-level-0` to `ai-level-5` labels to quickly surface this info
 [detector-bias]: https://arxiv.org/abs/2304.02819
 [bot-pr-backdoor]: https://thehackernews.com/2026/08/claude-mythos-5-tried-to-backdoor-real.html
 [chaoss-metrics]: https://nesbitt.io/2026/05/27/chaoss-metrics-in-2026.html
+[zenoh-guidelines]: https://corsaro.me/blog/zenoh-ai-guidelines/
