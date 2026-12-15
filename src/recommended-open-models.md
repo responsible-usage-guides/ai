@@ -42,9 +42,9 @@ Use this when your data must stay on your machine.
 
 | Memory | Model | Notes |
 | --- | --- | --- |
-| 8 GB | [OLMo 3.1 7B][olmo3] | Fully open. Everyday use |
+| 8 GB | [OLMo 3 7B][olmo3] | Fully open. Everyday use |
 | 8-16 GB | [Qwen3.5-9B][qwen35-9b] | Open-weight. Coding on a laptop |
-| 24 GB | [OLMo 3.1 32B][olmo3] | Fully open. Most capable **fully** open model |
+| 24 GB | [OLMo 3.1 32B][olmo31-32b] | Fully open. Most capable **fully** open model |
 | 24 GB | [Qwen3.8-27B][qwen38-27b] | Open-weight. Coding |
 
 On a new Mac, the total memory on the machine is the important number.
@@ -73,6 +73,7 @@ _We will update these picks as we test more models and tools._
 [lm-studio]: https://lmstudio.ai
 [llama-cpp]: https://github.com/ggml-org/llama.cpp
 [olmo3]: https://huggingface.co/collections/allenai/olmo-3
+[olmo31-32b]: https://huggingface.co/allenai/Olmo-3.1-32B-Instruct
 [olmo3-blog]: https://allenai.org/blog/olmo3
 [qwen35-9b]: https://huggingface.co/Qwen/Qwen3.5-9B
 [qwen38-27b]: https://huggingface.co/Qwen/Qwen3.8-27B

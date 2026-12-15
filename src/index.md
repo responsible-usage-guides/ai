@@ -8,7 +8,7 @@ description: A living framework for NGOs, civil society organizations, and missi
 
 **A living framework for NGOs, civil society organizations, and mission-driven teams navigating AI adoption in software development.**
 
-_Second draft - due to update Nov 2026_
+_Second draft - last updated Dec 2026_
 
 DOI: [10.5281/zenodo.23482925](https://doi.org/10.5281/zenodo.23482925)
 
@@ -116,7 +116,7 @@ As investigative journalism and studies catch up, data supporting this is growin
 
 Current AI models raise unresolved questions about copyright. The LLVM Project's AI policy states it clearly: using AI tools to regenerate copyrighted material does not remove the copyright, and contributors remain responsible for ensuring nothing infringing enters their work [4]. The risk includes inadvertently incorporating copyrighted code or text into publicly released outputs.
 
-The law is getting clearer on three points. You only own AI-generated code if you meaningfully shaped it; prompting alone does not make you the author [56], and code nobody owns cannot be covered by your project's license. The main live lawsuit against GitHub Copilot is not about copying code, but about license and credit notices being stripped out [59], so keep those notices intact. Legal trouble has so far landed on the companies that trained on pirated material, not on the people using the tools [58]. In the EU, providers must now publish a summary of their training data [57], which is worth checking when picking a tool.
+The law is getting clearer on three points. You only own AI-generated code if you meaningfully shaped it; prompting alone does not make you the author [56], and code nobody owns cannot be covered by your project's license. In September 2026 a US appeals court threw out the claim that GitHub Copilot illegally strips license and credit notices from code. Claims that it breaks open-source license terms are still open [59], so keep those notices intact. Legal trouble has so far landed on the companies that trained on pirated material, not on the people using the tools [58]. In the EU, providers must now publish a summary of their training data [57], which is worth checking when picking a tool.
 
 There is no way to fully avoid the underlying ethical problem - training material taken without consent - short of not using the models. Most models called 'open' only release their weights, and their training data carries the same problems as proprietary models. A small number are trained only on openly licensed material - see [recommended open models](/recommended-open-models/).
 
@@ -145,7 +145,7 @@ Connectivity and access are not automatically benefits. Scholars of digital colo
 
 ### 1.7 Economic and Financial Risk
 
-Depending on AI tools is also a financial bet. Proprietary LLM pricing is volatile, models are deprecated with little notice, and current prices are widely believed to be subsidised by investor capital. The Bank for International Settlements warns that an AI investment bust, opaque circular financing between AI firms, and record debt levels are interlocking risks to the wider financial system [48]. The externalities are already visible: AI datacenter demand has driven severe global memory price rises, with DRAM contract prices up around 60% in a single quarter of 2026 [49], raising hardware costs for organizations and communities that never touch an LLM.
+Depending on AI tools is also a financial bet. Proprietary LLM pricing is volatile, models are deprecated with little notice, and current prices are widely believed to be subsidised by investor capital. The Bank for International Settlements warns that an AI investment bust, opaque circular financing between AI firms, and record debt levels are interlocking risks to the wider financial system [48]. The externalities are already visible: AI datacenter demand has driven severe global memory price rises, with DRAM contract prices up around 60% in the second quarter of 2026 alone, and still climbing [49], raising hardware costs for organizations and communities that never touch an LLM.
 
 **Mitigation approaches:**
 
@@ -205,13 +205,13 @@ See [AI-Assisted Coding Guide](/ai-assisted-coding-guide/#what-ai-is-good-for-ap
 
 Project responses range from cautious acceptance to outright bans. The landscape is moving fast, but the following represent the most significant approaches as of 2026. Notably, the platforms hosting open-source projects have been slow to provide maintainer tooling for filtering or flagging AI-generated contributions - several projects cite this as a direct driver of their restrictive policies [10]. OSS foundations, meanwhile, have largely focused on licensing questions rather than the quality and burnout crisis maintainers are facing now [10].
 
-For an ongoing view, RedMonk maintains a policy landscape covering 86 organizations [60], and a community-maintained table tracks over 300 project policies [61].
+For an ongoing view, RedMonk maintains a policy landscape covering 86 organizations [60], and a community-maintained table tracks over 200 project policies [61].
 
 **Disclosure and accountability:**
 
 - **LLVM Project** - AI use permitted but must be disclosed. Contributors must understand and explain their code. "Good first issues" are reserved for human learning [4].
-- **Linux Kernel** - AI code accepted, but undisclosed use results in the contributor being banned [12].
-- **cURL** - AI contributions accepted with mandatory disclosure. Policy breach means a permanent ban. The bug bounty was canceled after AI reports overwhelmed the team - only 5% of submissions identified real vulnerabilities [13], [10].
+- **Linux Kernel** - AI code accepted, but contributors should say which tools they used and where. Each maintainer decides how to handle it, and can reject patches the contributor cannot explain [12].
+- **cURL** - AI-assisted code accepted if it meets the usual standards. AI use must be disclosed in security reports and issues, and anyone submitting made-up reports is banned. The bug bounty was canceled after AI reports overwhelmed the team - only 5% of submissions identified real vulnerabilities [13], [10].
 - **CloudNativePG** - Permits AI-assisted contributions under strict human accountability rules. Contributors must fully understand and maintain AI-generated code, disclose usage via commit trailers, and _guarantee legal provenance_. "Shotgun refactoring" (wide-scale refactoring or clean-up), hallucinated features, and AI-written PR descriptions are explicitly prohibited. Maintainers reserve the right to close low-effort AI PRs without detailed critique [19].
 - **Apache Spark** - Every PR must disclose AI use. Of ~8,500 commits over 2.5 years, only ~1.5% disclosed AI, but the rate is accelerating sharply [11].
 - **GeoServer** - Permits AI-assisted contributions with responsibility, understanding, and correctness requirements. Additional feasibility guidance on contributor overreach, and maintainability guidance to address complexity. AI policy extends to use for security vulnerability reports and community communication channels [28].
@@ -221,15 +221,15 @@ For an ongoing view, RedMonk maintains a policy landscape covering 86 organizati
 
 **Restrictive approaches or bans:**
 
-- **Ghostty** - Banned AI-generated PRs from external contributors after escalating from disclosure requirements. Maintainers themselves still use AI daily [10].
-- **tldraw** - Auto-closes all external PRs. The founder discovered his own AI-generated issue scripts were producing slop that contributors then fed to their own AI tools - "AI slop all the way down" [10].
+- **Ghostty** - AI use must be disclosed and the code fully understood. New contributors need a maintainer to vouch for them before opening a PR, and people who submit slop are publicly listed and blocked. Maintainers themselves are exempt, and still use AI daily [67], [10].
+- **tldraw** - No longer accepts external PRs at all, only issues [68]. The founder discovered his own AI-generated issue scripts were producing slop that contributors then fed to their own AI tools - "AI slop all the way down" [10].
 - **NetBSD** - LLM-generated code is classified as "tainted" and requires prior written approval from core [11].
 - **Gentoo** - Banned AI-generated contributions entirely, citing copyright, quality, and environmental concerns [10].
 - **QGIS** - Voted in October 2026 to ban AI-assisted code in the main repository. If AI use is found later, the code is removed and the contributor may be sanctioned. This replaced an earlier "human in the loop" policy that did not work: most AI-assisted PRs were closed without merging, and the project lost a valued contributor. The ban is a starting point, with specific uses to be allowed back one at a time [14].
 - **GDAL** - AI may only be used for autocomplete or repetitive, mechanical edits. Humans must write the contribution, all AI use must be labelled, and AI agents may not submit anything. Long, wordy contributions are assumed to be AI-written and may be closed. The policy's reasoning: code is now cheap, but maintainer time is not [15].
 - **OpenDroneMap** - AI use is discouraged and PRs generated from prompts are not allowed. Small, careful use may be accepted if disclosed and discussed first [16].
 
-The common thread: human accountability, transparent AI use, respect for maintainer time, and protection of the commons. Notably, even projects that ban external AI contributions often use AI internally - the issue is not the tool itself but the absence of understanding, accountability, and genuine engagement behind the contribution.
+The common thread: human accountability, transparent AI use, respect for maintainer time, and protection of the commons. Notably, even projects that restrict external AI contributions often use AI internally - the issue is not the tool itself but the absence of understanding, accountability, and genuine engagement behind the contribution.
 
 ---
 
@@ -311,8 +311,8 @@ This framework is intended as a starting point for consultation among NGOs, civi
 8. Mapscaping Podcast. [Vibe coding and the fragmentation of open source.](https://mapscaping.com/podcast/vibe-coding-and-the-fragmentation-of-open-source/)
 9. Caimito (2025). [The recurring dream of replacing developers.](https://www.caimito.net/en/blog/2025/12/07/the-recurring-dream-of-replacing-developers.html)
 10. Holterhoff, K. (2026). [AI Slopageddon and the OSS Maintainers.](https://redmonk.com/kholterhoff/2026/02/03/ai-slopageddon-and-the-oss-maintainers/) RedMonk.
-11. Nair, K. (2026). [AI usage in popular open source projects.](https://tirkarthi.github.io/programming/2026/02/13/ai-usage-open-source-projects.html)
-12. [Linux kernel mailing list AI Policy.](https://lore.kernel.org/ksummit/20251114183528.1239900-1-dave.hansen@linux.intel.com/)
+11. Nair, K. (2026). [AI usage in popular open source projects.](https://tirkarthi.github.io/programming/2026/02/13/genai-oss.html)
+12. [Linux Kernel Guidelines for Tool-Generated Content.](https://docs.kernel.org/process/generated-content.html)
 13. [cURL contribution policy: On AI use in curl.](https://curl.se/dev/contribute.html#on-ai-use-in-curl)
 14. [QGIS Enhancement Proposal 428: No AI contributions permitted.](https://github.com/qgis/QGIS-Enhancement-Proposals/pull/387)
 15. [GDAL LLM Tool Policy.](https://gdal.org/en/stable/community/ai_tool_policy.html)
@@ -339,13 +339,13 @@ This framework is intended as a starting point for consultation among NGOs, civi
 36. Masley, A. (2025). [A Cheat Sheet for Conversations About AI's Environmental Impact.](https://blog.andymasley.com/p/a-cheat-sheet-for-conversations-about) Argues individual AI use is climate-negligible; cited here as a counterpoint.
 37. Zitron, E. (2026). [The More You Buy, The More You Lose.](https://www.wheresyoured.at/the-more-you-buy-the-more-you-lose/) Where's Your Ed At. Documents hyperscaler capacity commitments, circular financing between AI labs and their suppliers, and the resulting component demand loop.
 38. METR (2026). [We Are Changing Our Developer Productivity Experiment Design.](https://metr.org/blog/2026-02-24-uplift-update/)
-39. Schilke, O. & Reimann, M. (2025). [The Transparency Dilemma: How AI Disclosure Erodes Trust.](https://doi.org/10.1016/j.obhdp.2024.104405) Organizational Behavior and Human Decision Processes.
+39. Schilke, O. & Reimann, M. (2025). [The Transparency Dilemma: How AI Disclosure Erodes Trust.](https://doi.org/10.1016/j.obhdp.2025.104405) Organizational Behavior and Human Decision Processes.
 40. Data Center Watch (2026). [$64 Billion of Data Center Projects Blocked or Delayed.](https://www.datacenterwatch.org/report)
 41. Food & Water Watch (2026). [How to Stop a Data Center Near You.](https://www.foodandwaterwatch.org/2026/03/05/how-to-stop-a-data-center-near-you/)
 42. Brookings (2026). [Data Center Moratoriums Are Not a Substitute for Oversight.](https://www.brookings.edu/articles/data-center-moratoriums-are-not-a-substitute-for-oversight/)
 43. Perrigo, B. (2023). [OpenAI Used Kenyan Workers on Less Than $2 Per Hour.](https://time.com/6247678/openai-chatgpt-kenya-workers/) Time.
 44. The Guardian (2026). ["In the End You Feel Blank": India's Female Workers Watching Hours of Abusive Content to Train AI.](https://www.theguardian.com/global-development/2026/feb/05/in-the-end-you-feel-blank-indias-female-workers-watching-hours-of-abusive-content-to-train-ai)
-45. Fairwork (2025). [Cloudwork Ratings 2025.](https://fair.work/en/fw/publications/cloudwork-report-2025/) Oxford Internet Institute.
+45. Fairwork (2025). [Cloudwork Ratings 2025.](https://web.archive.org/web/20260711234345/https://fair.work/en/fw/publications/cloudwork-report-2025/) Oxford Internet Institute.
 46. SOMO (2026). [Big Tech Sets Unfair Terms and Conditions for AI Data Workers Globally.](https://www.somo.nl/big-tech-sets-unfair-terms-and-conditions-for-ai-data-workers-globally/)
 47. Amnesty International (2026). [Violations in the Shell: Exposing the Human Rights Costs of Generative AI.](https://www.amnesty.org/en/documents/pol40/0996/2026/en/)
 48. Bank for International Settlements (2026). [Annual Economic Report 2026.](https://www.bis.org/publ/arpdf/ar2026e.htm)
@@ -359,7 +359,7 @@ This framework is intended as a starting point for consultation among NGOs, civi
 56. US Copyright Office (2025). [Copyright and Artificial Intelligence, Part 2: Copyrightability.](https://www.copyright.gov/ai/)
 57. EU AI Act. [Article 53: Obligations for Providers of General-Purpose AI Models.](https://artificialintelligenceact.eu/article/53/)
 58. Authors Guild (2025). [What Authors Need to Know About the Anthropic Settlement.](https://authorsguild.org/advocacy/artificial-intelligence/what-authors-need-to-know-about-the-anthropic-settlement/)
-59. Joseph Saveri Law Firm. [GitHub Copilot Litigation.](https://githubcopilotlitigation.com/)
+59. Authors Alliance (2026). [Ninth Circuit Affirms Dismissal of Section 1202 DMCA Claims in Doe v. GitHub.](https://www.authorsalliance.org/2026/09/23/resolving-an-interlocutory-appeal-ninth-circuit-affirms-dismissal-of-section-1202-dmca-claims-in-ongoing-doe-v-github-litigation/)
 60. Holterhoff, K. (2026). [Generative AI Policy Landscape in Open Source.](https://redmonk.com/kholterhoff/2026/02/26/generative-ai-policy-landscape-in-open-source/) RedMonk.
 61. [Open Source AI Contribution Policies (community-maintained).](https://github.com/melissawm/open-source-ai-contribution-policies)
 62. Python Developer's Guide. [Guidelines for using AI tools.](https://devguide.python.org/getting-started/ai-tools/)
@@ -367,6 +367,8 @@ This framework is intended as a starting point for consultation among NGOs, civi
 64. Mueller, B., Danis, C. & Lavagetto, G. (2025). [How Crawlers Impact the Operations of the Wikimedia Projects.](https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/) Wikimedia Foundation.
 65. Smith, B. (2025). [Update on Ongoing Microsoft Review.](https://blogs.microsoft.com/on-the-issues/2025/09/25/update-on-ongoing-microsoft-review/) Microsoft.
 66. Boguslaw, D. (2026). [Anthropic Is Building a Predictive Surveillance System to Monitor Activists.](https://prospect.org/2026/09/09/anthropic-artificial-intelligence-surveillance-system-monitor-activists/) The American Prospect.
+67. Ghostty. [AI Usage Policy.](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md)
+68. tldraw. [Contributing.](https://github.com/tldraw/tldraw/blob/main/CONTRIBUTING.md)
 
 [1]: https://x.com/karpathy/status/2019137879310836075 "Karpathy, A. (2025–2026). From 'vibe coding' to 'agentic engineering.'"
 [2]: https://www.nature.com/articles/s41598-025-34350-3 "Nature Scientific Reports (2026). Cybersecurity risks in AI-generated code."
@@ -378,8 +380,8 @@ This framework is intended as a starting point for consultation among NGOs, civi
 [8]: https://mapscaping.com/podcast/vibe-coding-and-the-fragmentation-of-open-source/ "Mapscaping Podcast. Vibe coding and the fragmentation of open source."
 [9]: https://www.caimito.net/en/blog/2025/12/07/the-recurring-dream-of-replacing-developers.html "Caimito (2025). The recurring dream of replacing developers."
 [10]: https://redmonk.com/kholterhoff/2026/02/03/ai-slopageddon-and-the-oss-maintainers/ "Holterhoff, K. (2026). AI Slopageddon and the OSS Maintainers. RedMonk."
-[11]: https://tirkarthi.github.io/programming/2026/02/13/ai-usage-open-source-projects.html "Nair, K. (2026). AI usage in popular open source projects."
-[12]: https://lore.kernel.org/ksummit/20251114183528.1239900-1-dave.hansen@linux.intel.com/ "Linux kernel mailing list AI Policy."
+[11]: https://tirkarthi.github.io/programming/2026/02/13/genai-oss.html "Nair, K. (2026). AI usage in popular open source projects."
+[12]: https://docs.kernel.org/process/generated-content.html "Linux Kernel Guidelines for Tool-Generated Content."
 [13]: https://curl.se/dev/contribute.html#on-ai-use-in-curl "cURL contribution policy: On AI use in curl."
 [14]: https://github.com/qgis/QGIS-Enhancement-Proposals/pull/387 "QGIS Enhancement Proposal 428: No AI contributions permitted."
 [15]: https://gdal.org/en/stable/community/ai_tool_policy.html "GDAL LLM Tool Policy."
@@ -406,13 +408,13 @@ This framework is intended as a starting point for consultation among NGOs, civi
 [36]: https://blog.andymasley.com/p/a-cheat-sheet-for-conversations-about "Masley, A. A cheat sheet for conversations about AI's environmental impact."
 [37]: https://www.wheresyoured.at/the-more-you-buy-the-more-you-lose/ "Zitron, E. The More You Buy, The More You Lose."
 [38]: https://metr.org/blog/2026-02-24-uplift-update/ "METR 2026 uplift update."
-[39]: https://doi.org/10.1016/j.obhdp.2024.104405 "The Transparency Dilemma."
+[39]: https://doi.org/10.1016/j.obhdp.2025.104405 "The Transparency Dilemma."
 [40]: https://www.datacenterwatch.org/report "Data Center Watch report."
 [41]: https://www.foodandwaterwatch.org/2026/03/05/how-to-stop-a-data-center-near-you/ "How to Stop a Data Center Near You."
 [42]: https://www.brookings.edu/articles/data-center-moratoriums-are-not-a-substitute-for-oversight/ "Data Center Moratoriums Are Not a Substitute for Oversight."
 [43]: https://time.com/6247678/openai-chatgpt-kenya-workers/ "OpenAI Used Kenyan Workers on Less Than $2 Per Hour."
 [44]: https://www.theguardian.com/global-development/2026/feb/05/in-the-end-you-feel-blank-indias-female-workers-watching-hours-of-abusive-content-to-train-ai "India's Female Workers Watching Hours of Abusive Content to Train AI."
-[45]: https://fair.work/en/fw/publications/cloudwork-report-2025/ "Fairwork Cloudwork Ratings 2025."
+[45]: https://web.archive.org/web/20260711234345/https://fair.work/en/fw/publications/cloudwork-report-2025/ "Fairwork Cloudwork Ratings 2025."
 [46]: https://www.somo.nl/big-tech-sets-unfair-terms-and-conditions-for-ai-data-workers-globally/ "Big Tech Sets Unfair Terms for AI Data Workers."
 [47]: https://www.amnesty.org/en/documents/pol40/0996/2026/en/ "Violations in the Shell."
 [48]: https://www.bis.org/publ/arpdf/ar2026e.htm "BIS Annual Economic Report 2026."
@@ -426,7 +428,7 @@ This framework is intended as a starting point for consultation among NGOs, civi
 [56]: https://www.copyright.gov/ai/ "Copyright and Artificial Intelligence, Part 2."
 [57]: https://artificialintelligenceact.eu/article/53/ "EU AI Act Article 53."
 [58]: https://authorsguild.org/advocacy/artificial-intelligence/what-authors-need-to-know-about-the-anthropic-settlement/ "The Anthropic Settlement."
-[59]: https://githubcopilotlitigation.com/ "GitHub Copilot Litigation."
+[59]: https://www.authorsalliance.org/2026/09/23/resolving-an-interlocutory-appeal-ninth-circuit-affirms-dismissal-of-section-1202-dmca-claims-in-ongoing-doe-v-github-litigation/ "Doe v. GitHub appeal ruling."
 [60]: https://redmonk.com/kholterhoff/2026/02/26/generative-ai-policy-landscape-in-open-source/ "Generative AI Policy Landscape in Open Source."
 [61]: https://github.com/melissawm/open-source-ai-contribution-policies "Open Source AI Contribution Policies."
 [62]: https://devguide.python.org/getting-started/ai-tools/ "Python Developer's Guide: Guidelines for using AI tools."
@@ -434,6 +436,8 @@ This framework is intended as a starting point for consultation among NGOs, civi
 [64]: https://diff.wikimedia.org/2025/04/01/how-crawlers-impact-the-operations-of-the-wikimedia-projects/ "How crawlers impact the operations of the Wikimedia projects."
 [65]: https://blogs.microsoft.com/on-the-issues/2025/09/25/update-on-ongoing-microsoft-review/ "Update on ongoing Microsoft review."
 [66]: https://prospect.org/2026/09/09/anthropic-artificial-intelligence-surveillance-system-monitor-activists/ "Anthropic Is Building a Predictive Surveillance System to Monitor Activists."
+[67]: https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md "Ghostty AI Usage Policy."
+[68]: https://github.com/tldraw/tldraw/blob/main/CONTRIBUTING.md "tldraw: Contributing."
 
 ## Additional Sources
 
@@ -494,7 +498,7 @@ tCO₂e = kWh_total × (gCO₂/kWh / 1000 / 1000)
 
 ### 4. Convert Emissions to Donation Proxy
 
-- Research by Founders Pledge, suggests that donating 1000 USD to effective climate advocacy charities could avert approximately 100 tCO₂ from being omitted (expected-value estimate for high-impact policy/advocacy orgs) [26].
+- Research by Founders Pledge, suggests that donating 1000 USD to effective climate advocacy charities could avert approximately 100 tCO₂ from being emitted (expected-value estimate for high-impact policy/advocacy orgs) [26].
 - **This does not offset emissions made, nor negate your personal responsibility to reduce your footprint**.
 - However, considering how uncommon this type of donation is (for corporate entities that typically do not care much), it could be argued that this is an acceptable mitigation strategy at this scale, by proxy.
 - Let's add another fudge factor of 100x to account for additional uncertainties: model used, frequency of use, and inaccuracies in various approximations. This gives us a nicely pessimistic estimate of ~2.3 tCO₂.

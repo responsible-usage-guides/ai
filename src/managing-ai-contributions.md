@@ -138,7 +138,7 @@ feat: add password strength indicator to registration
 Assisted-by: Claude
 ```
 
-Several projects use this convention (LLVM, Fedora, QGIS), though it is not a standard: [Kubernetes prohibits AI trailers][k8s-maintainership] and requires disclosure in the PR description instead. The main goal is to help maintainers decide on how to best review the code, without being punitive.
+Several projects use this convention (LLVM, Drupal, Fedora), though it is not a standard: [Kubernetes prohibits AI trailers][k8s-maintainership] and requires disclosure in the PR description instead. The main goal is to help maintainers decide on how to best review the code, without being punitive.
 
 ### 5. Maintain a solid CI pipeline
 
@@ -236,10 +236,10 @@ Optionally, add `ai-level-0` to `ai-level-5` labels to quickly surface this info
 [gitleaks]: https://github.com/gitleaks/gitleaks
 [scancode]: https://github.com/aboutcode-org/scancode-toolkit
 [contributor-agreement-example]: https://github.com/hotosm/field-tm/blob/dev/.github/workflows/contribution-agreement.yml
-[agent-skills-example]: https://github.com/hotosm/agent-skills
+[agent-skills-example]: https://github.com/hotosm/coding-agent-skills
 [madr]: https://adr.github.io/madr/
 [visidata]: https://www.visidata.org/blog/2026/ai/
-[disclosure-penalty]: https://doi.org/10.1016/j.obhdp.2024.104405
+[disclosure-penalty]: https://doi.org/10.1016/j.obhdp.2025.104405
 [k8s-maintainership]: https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai
 [zippy]: https://github.com/thinkst/zippy
 [detect-code-gpt]: https://github.com/YerbaPage/DetectCodeGPT

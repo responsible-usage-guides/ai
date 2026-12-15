@@ -102,7 +102,7 @@ Assisted-by: [tool name, e.g. Claude, Copilot]
 
 Where a project asks for it, say _how much_ was AI-assisted, not just _whether_ it was - see the [AI assistance scale](/managing-ai-contributions/#6-classify-the-level-of-ai-assistance).
 
-This is not about shame. It is about transparency and helping reviewers decide how to use their attention. Several major projects use this convention (LLVM, QGIS, Drupal, Fedora), but it is not universal: [Kubernetes prohibits AI trailers][k8s-maintainership] and asks for a plain sentence in the PR description instead. When contributing externally, follow the project's own policy.
+This is not about shame. It is about transparency and helping reviewers decide how to use their attention. Several major projects use this convention (LLVM, Drupal, Fedora), but it is not universal: [Kubernetes prohibits AI trailers][k8s-maintainership] and asks for a plain sentence in the PR description instead. When contributing externally, follow the project's own policy.
 
 ### 8. Do Not Iterate Blindly
 
@@ -188,5 +188,5 @@ This guide should be reviewed every three months or whenever a significant chang
 [owasp-sqli]: https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html
 [owasp-traversal]: https://owasp.org/www-community/attacks/Path_Traversal
 [owasp-xss]: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
-[veracode-genai-security]: https://www.veracode.com/blog/spring-2026-genai-code-security
+[veracode-genai-security]: https://www.veracode.com/blog/fall-2026-genai-code-security
 [k8s-maintainership]: https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai
