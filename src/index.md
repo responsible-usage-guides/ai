@@ -38,11 +38,9 @@ This framework was built in collaboration and is adopted by the following partne
 
 ## Introduction
 
-AI coding tools have moved from novelty to daily workflow in under two years. Andrej Karpathy coined the term "vibe coding" in early 2025 - describing developers who prompt AI, accept all suggestions, and barely read the output. By early 2026, he had already moved on, calling the practice outdated and advocating instead for "agentic engineering": careful, supervised AI-assisted development with full human oversight [1]. An early-2025 study found AI tools made experienced open-source developers slower [21], but the same team's early-2026 follow-up found weak evidence of a speedup instead, as models improved [38]. In response to the general adoption of AI tools open-source communities have made growing efforts to establish appropriate governance and usage policies to reflect their use.
+AI tools are already widely used in the aid sector, often without a policy in place. A 2026 survey found 93% of aid workers had used them, but only 22% worked under a formal AI policy [54]. Local organizations in crisis regions show the highest daily usage with the least governance support [55].
 
-This trajectory tells us something important: the tools are real and improving rapidly, but the hype cycle consistently outpaces responsible adoption. For any organization working in the public interest and given the prevalence of LLM use in software in this moment, a governance approach that provides deliberate attention to the ethics of LLM use in software is required.
-
-The gap between LLM use and governance is apparent: a 2026 survey found 93% of aid workers had used AI tools, but only 22% worked under a formal AI policy [54], and local organizations in crisis regions show the highest daily usage with the least governance support [55].
+This framework is for organizations working in the public interest that use LLMs to help develop software. We recommend careful, supervised use, where a person understands and checks the work, as opposed to "vibe coding", where the output is accepted without reading it [1]. The tools are improving rapidly, though the evidence on whether they save experienced developers time is still mixed [21], [38].
 
 This document provides a framework in three parts: the ethical concerns AI adoption raises and how to mitigate them; the specific responsibilities that arise when AI intersects with open-source practice; and the human dimensions - learning, craft, and cognition - that must be protected as these tools become pervasive.
 
@@ -50,7 +48,7 @@ This document provides a framework in three parts: the ethical concerns AI adopt
 
 ## 1. Ethical Concerns
 
-AI adoption is not just a tooling decision. It is a values decision. Below are the primary ethical risks, alongside practical mitigation strategies.
+Choosing to use AI is about our values, as much as the tools themselves. Below are the primary ethical risks, alongside practical mitigation strategies.
 
 This framework aims at harm reduction, not blame. Shaming individuals for using AI, or for refusing to, is counterproductive: it drives usage underground and makes honest assessment of risk impossible. Nobody should be forced to use AI tools, and nobody should be shamed for declining to work with AI output. What follows is intended to support honest dialogue about risks, practical mitigations, and better technical literacy.
 
@@ -65,14 +63,13 @@ LLMs are exceptional tools for discovering security vulnerabilities in code [33]
 **Mitigation approaches:**
 
 - Treat all AI-generated code as untrusted third-party code, subject to mandatory human review before merging.
-- Require at least two human reviewers for every change entering a codebase.
 - Always ensure inputs and data are sanitized or anonymized before feeding them into agents (documents, logs, issue trackers), especially if using a proprietary LLM service.
 - Maintain best practice automated security review for repos: static code analysis, dependency scanning, vulnerability scanning, CI-based tests before merge.
 - Never paste details of undisclosed vulnerabilities into AI tools linked to proprietary LLM service. Assume all prompts are stored and discoverable. Self-hosted LLMs should not have the same issue.
 
 ### 1.2 Bias and Discrimination
 
-AI models are trained on internet-scale data that reflects existing societal biases. Research has shown LLMs associating specific ethnic groups with violence, reproducing gender stereotypes, and skewing outputs toward Western perspectives [3]. For organizations serving marginalized communities globally, this is not an abstract concern - it is an operational risk. AI-generated content, code, or analysis may silently encode assumptions that undermine the very populations an organization exists to serve.
+AI models are trained on internet-scale data that reflects existing societal biases. Research has shown LLMs associating specific ethnic groups with violence, reproducing gender stereotypes, and skewing outputs toward Western perspectives [3]. For organizations serving marginalized communities globally, this is a real operational risk. AI-generated content, code, or analysis may silently encode assumptions that undermine the very populations an organization exists to serve.
 
 In coding, bias can surface in less obvious ways: culturally narrow test data, dataset assumptions, internationalization blind spots, and biased evaluation criteria in synthetic datasets.
 
@@ -88,7 +85,7 @@ In coding, bias can surface in less obvious ways: culturally narrow test data, d
 
 Training large language models requires enormous computational resources. Each query consumes energy. For organizations with environmental or sustainability principles, adoption of AI tools creates a tension between productivity gains and ecological impact.
 
-The energy used by each LLM prompt does not tell the full story. When considering this point, the wider implications on society should be considered. The electricity consumption may be small per-prompt (see [calculations appendix](#appendix-a-methodology-for-estimating-llm-energy--co-emissions-and-donation-proxy)), but usage of proprietary LLM services overall sends a signal to corporations running them that they are desirable. We end up with a feedback loop: people/businesses use AI → utilization/revenue expectations rise → labs demand compute → cloud providers commit capacity → financing becomes available → GPUs/servers get ordered → component production expands → data centers get constructed → utilities add generation/transmission → decades-long physical assets exist [37]. This entire chain has huge repercussions on long term environmental impact.
+The energy used by each LLM prompt does not tell the full story. The electricity consumption may be small per-prompt (see [calculations appendix](#appendix-a-methodology-for-estimating-llm-energy--co-emissions-and-donation-proxy)), but usage of proprietary LLM services overall sends a signal to corporations running them that they are desirable. We end up with a feedback loop: people/businesses use AI → utilization/revenue expectations rise → labs demand compute → cloud providers commit capacity → financing becomes available → GPUs/servers get ordered → component production expands → data centers get constructed → utilities add generation/transmission → decades-long physical assets exist [37]. This entire chain has huge repercussions on long term environmental impact.
 
 **Mitigation approaches:**
 
@@ -103,11 +100,11 @@ The energy used by each LLM prompt does not tell the full story. When considerin
 
 The refinement of AI models often relies on low-paid human labor for data labeling and content moderation, frequently in low- and middle-income economies. The training data itself was often collected without consent from its creators. Using these tools means participating in a supply chain with unresolved ethical questions about consent, compensation, and intellectual property [20].
 
-As investigative journalism and studies catch up, data supporting this is growing. Investigations found Kenyan workers paid under $2 per hour to filter traumatic content [43], with similar conditions reported in India [44]. Fairwork's 2025 ratings of cloudwork platforms show that, of the data-work suppliers assessed, none paid a living wage and only two guaranteed minimum wage [45]. Big tech firms also route this work through at least 30 intermediary platforms, fragmenting accountability [46]. Amnesty International concluded in 2026 that generative AI systems built on unlawfully scraped data are incompatible with international human rights law [47].
+Investigations found Kenyan workers paid under $2 per hour to filter traumatic content [43], with similar conditions reported in India [44]. Fairwork's 2025 ratings of cloudwork platforms show that, of the data-work suppliers assessed, none paid a living wage and only two guaranteed minimum wage [45]. Big tech firms also route this work through at least 30 intermediary platforms, fragmenting accountability [46]. Amnesty International concluded in 2026 that generative AI systems built on unlawfully scraped data are incompatible with international human rights law [47].
 
 **Mitigation approaches:**
 
-- Preference for open models where viable. See [recommended open models page](/recommended-open-models/).
+- Prefer open models where viable. See [recommended open models page](/recommended-open-models/).
 - Maintain tooling flexibility to reduce dependence on a single corporate provider.
 - Ensure transparency in usage, especially when contributing to open source.
 - Advocate for equitable AI access through support of local, open solutions.
@@ -150,7 +147,7 @@ Depending on AI tools is also a financial bet. Proprietary LLM pricing is volati
 **Mitigation approaches:**
 
 - Avoid hard dependencies on a single provider, and keep workflows functional without AI.
-- Preference open models that can be self-hosted if provider pricing changes.
+- Prefer open models that can be self-hosted if provider pricing changes.
 - Budget for rising hardware costs affecting both you and your partners.
 
 ### 1.8 Provider Conduct and Neutrality
@@ -166,15 +163,15 @@ Choosing a provider is also choosing who you fund and who you are associated wit
 
 ## 2. AI in Open Source: Responsibility, Pressure, and Maintenance
 
-AI affects not just how we code - but how we participate in the commons.
+AI affects how we take part in open source, as well as how we code.
 
 ### 2.1 Asymmetric Pressure and Extractive Contributions
 
 Dries Buytaert, lead of the Drupal project, describes the core problem precisely: AI makes it cheaper to contribute, but it does not make it cheaper to review [6]. More contributions are flowing into open-source projects, but the burden of evaluating them still falls on the same small group of maintainers. This creates asymmetric pressure that risks burning out the people who hold projects together [51].
 
-The LLVM Project introduced the concept of an "extractive contribution" - one where the cost to maintainers of reviewing it exceeds the benefit to the project [4]. Before AI, posting a change for review signalled genuine interest from a potential long-term contributor. AI has decoupled effort from intent. A drive-by contributor can now generate a large patch in minutes and shift hours of review work onto volunteers.
+The LLVM Project introduced the concept of an "extractive contribution" - one where the cost to maintainers of reviewing it exceeds the benefit to the project [4]. Before AI, posting a change for review signalled genuine interest from a potential long-term contributor. Now a drive-by contributor can generate a large patch in minutes and shift hours of review work onto volunteers.
 
-Daniel Stenberg, maintainer of curl, canceled the project's bug bounty program after AI-generated reports flooded his seven-person security team - fewer than one in twenty turned out to be real bugs. Yet in the same period, an AI security startup used AI well and found all 12 zero-day vulnerabilities in a recent OpenSSL security release, some hiding for over 25 years [7]. The difference was not whether AI was used. It was expertise and intent behind the contributions. Further to this point, a study of agent-assisted pull requests on Github showed hand-written PRs are more frequently trusted and merged, with agent-assited PRs having a near 50% chance of needing reviewer revisions [52].
+Daniel Stenberg, maintainer of curl, canceled the project's bug bounty program after AI-generated reports flooded his seven-person security team - fewer than one in twenty turned out to be real bugs. Yet in the same period, an AI security startup used AI well and found all 12 zero-day vulnerabilities in a recent OpenSSL security release, some hiding for over 25 years [7]. The difference was the expertise and intent behind the contributions, rather than whether AI was used. Further to this point, a study of agent-assisted pull requests on GitHub showed hand-written PRs are more frequently trusted and merged, with agent-assisted PRs having a near 50% chance of needing reviewer revisions [52].
 
 AI-generated code also frequently reinvents the wheel - producing custom implementations rather than leveraging well-tested community libraries. This creates fragmentation and shifts maintenance burden onto the ecosystem [8]. Repository data bears this out: an analysis of 623 million code changes found code reuse falling by a third, refactoring dropping from 21% to under 4% of changed lines, and duplicated code blocks up 81% since AI assistance became widespread [53].
 
@@ -187,15 +184,16 @@ Regardless of whether AI is used:
 - Always submit small, focused pull requests.
 - Separate refactors from features.
 - Break large features into logical chunks.
-- Never use AI to produce massive, opaque changes.
-- Require at least two reviewers for every change entering the main branch.
+- Require at least one human reviewer for every change entering the main branch.
 - Ensure contributors respond to all review comments - including automated ones - before final approval.
 - Hold external contributors and contractors to the same standards.
 - Resist the temptation to "move fast" at the expense of understanding.
 
 ### 2.2 Long-Term Maintenance
 
-While AI can be effective for quickly getting something up and running, it creates a significant pain point when it comes to maintaining or upgrading that code. If the people responsible for a codebase do not understand how it was built, they will eventually hit a wall - making maintenance, debugging, and upgrades extremely difficult. This can ultimately restrict an organization's ability to build anything new, because it is trapped by code it cannot confidently modify [9].
+AI can get something running quickly, but that code still has to be maintained. If nobody understands how it was built, debugging and upgrades get harder, and the organization ends up trapped by code it cannot confidently change [9]. This is sometimes called cognitive debt [72].
+
+The evidence on code quality is mixed so far. One study of 151 people found AI-assisted code was no harder for someone else to build on [70], while across 182 open-source projects, agent-written code needed more bug fixes after merging [71].
 
 AI tools are demonstrably helpful when assisting someone who already understands the codebase and the broader technical landscape, but they are far less reliable as a substitute for that understanding.
 
@@ -218,6 +216,7 @@ For an ongoing view, RedMonk maintains a policy landscape covering 86 organizati
 - **Kubernetes** - AI use must be disclosed in PR descriptions, but AI must not be credited as a co-author, and trailers like `Assisted-by` are prohibited on the grounds that they dilute human accountability [29].
 - **Debian** - A General Resolution in August 2026 adopted "Responsible Use of Generative AI": AI is neither endorsed nor banned, contributors stay fully accountable and must review their output, and must not share confidential data with AI services. Large automated changes need prior discussion and human oversight. Disclosure is encouraged but not required [17].
 - **CPython** - You are responsible for what you submit, AI or not, and must be able to explain it in your own words. Disclosure is welcome but not required. Changing or skipping tests to make them pass is not allowed. The project also gives instructions written for AI agents, telling them to read the policy first [62].
+- **Go** - Contributors must be able to explain every line they change, and AI tools cannot be credited as co-authors. Casual contributions have tripled, but only 30% now get merged - half the previous rate [73].
 
 **Restrictive approaches or bans:**
 
@@ -229,24 +228,23 @@ For an ongoing view, RedMonk maintains a policy landscape covering 86 organizati
 - **GDAL** - AI may only be used for autocomplete or repetitive, mechanical edits. Humans must write the contribution, all AI use must be labelled, and AI agents may not submit anything. Long, wordy contributions are assumed to be AI-written and may be closed. The policy's reasoning: code is now cheap, but maintainer time is not [15].
 - **OpenDroneMap** - AI use is discouraged and PRs generated from prompts are not allowed. Small, careful use may be accepted if disclosed and discussed first [16].
 
-The common thread: human accountability, transparent AI use, respect for maintainer time, and protection of the commons. Notably, even projects that restrict external AI contributions often use AI internally - the issue is not the tool itself but the absence of understanding, accountability, and genuine engagement behind the contribution.
+The common thread: human accountability, transparent AI use, respect for maintainer time, and protection of the commons. Notably, even projects that restrict external AI contributions often use AI internally. The issue is usually a lack of understanding, accountability, and genuine engagement behind the contribution, rather than the tool itself.
 
 ---
 
 ## 3. Sustaining Human Skill, Judgment, and Craft
 
-AI tools are powerful, but they interact with human cognition in ways that require deliberate management.
+AI tools can affect how we think and learn, so we should be deliberate about how we use them.
 
 ### 3.1 Cognitive Risks
 
-Research confirms what many developers suspect: how AI is used matters as much as whether it is used. In a randomized study, participants who relied solely on generated code scored just 24–39% on follow-up comprehension tests, while those who asked for explanations scored 65–86% [22]. The delegation group finished fastest - but retained the least.
+Early research confirms what many developers suspect: how AI is used matters as much as whether it is used. In a randomized study of 52 developers, participants who relied solely on generated code scored just 24–39% on follow-up comprehension tests, while those who asked for explanations scored 65–86% [22]. The delegation group finished fastest - but retained the least. A study of 54 students found much the same with coding agents: they got more done, but understood their code less [69]. Note that both of these studies were fairly small.
 
 Several patterns can erode skill if left unchecked:
 
 - **Cognitive offloading:** Delegating thinking to AI rather than using it to support thinking. Debugging is a particular risk area - repeatedly asking AI to fix errors without understanding why they occurred correlates with both slower completion times and worse comprehension.
 - **Cramming effect:** AI can flood you with information in a single session, creating a false sense of learning. Spaced, deliberate engagement produces better long-term retention.
 - **Reduced pre-testing:** Trying to solve a problem yourself before consulting AI produces stronger understanding than going straight to the generated answer. Skipping this weakens learning even when the final code is correct.
-- **Metacognitive erosion:** The ability to monitor your own thinking is more important than ever. Developers who passively accept AI output without reflection gradually lose the ability to evaluate it critically.
 
 For small teams, this is a serious risk. If developers stop deeply understanding the systems they maintain, there is no safety net - and the people least equipped to debug AI-written code may be those whose skills were eroded by relying on it.
 
@@ -255,10 +253,8 @@ For small teams, this is a serious risk. If developers stop deeply understanding
 - Attempt problem-solving before consulting AI.
 - When using AI for code generation, follow up with questions that build understanding - ask for explanations, probe edge cases, read the output critically.
 - Use AI as a pair-programmer, not an answer machine.
-- Encourage discussion of approach before generation.
 - Prioritize learning over speed, especially on unfamiliar tasks or technologies.
 - Conduct regular internal reviews of architectural understanding.
-- Encourage spacing and reflection, not continuous prompting.
 
 ### 3.2 Preserving the Craft of Engineering
 
@@ -269,8 +265,6 @@ This applies with particular force to junior developers. The errors and dead end
 **Practical commitments:**
 
 - Discuss design before generating implementation.
-- Encourage collaborative reasoning about approaches.
-- Use AI to accelerate execution - not replace judgment.
 - Protect time for difficult, meaningful problem-solving.
 - Recognize that enjoying the craft of coding and tackling hard problems is essential to team morale and professional growth.
 
@@ -293,7 +287,7 @@ This applies with particular force to junior developers. The errors and dead end
 
 ## Living Document Commitment
 
-AI capabilities, norms, and risks evolve rapidly. This document should be reviewed and updated at least every three months. Responsible AI adoption is not about maximizing automation - it is about responsibly augmenting human capacity while protecting beneficiaries, contributors, the open-source ecosystem, and the long-term capability of teams.
+AI capabilities, norms, and risks evolve rapidly. This document should be reviewed and updated at least every three months. The aim is to support people in their work, rather than automate as much as possible, while protecting beneficiaries, contributors, the open-source ecosystem, and the long-term capability of teams.
 
 This framework is intended as a starting point for consultation among NGOs, civil society organizations, and mission-driven teams. Contributions, critique, and adaptation are welcome.
 
@@ -369,6 +363,11 @@ This framework is intended as a starting point for consultation among NGOs, civi
 66. Boguslaw, D. (2026). [Anthropic Is Building a Predictive Surveillance System to Monitor Activists.](https://prospect.org/2026/09/09/anthropic-artificial-intelligence-surveillance-system-monitor-activists/) The American Prospect.
 67. Ghostty. [AI Usage Policy.](https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md)
 68. tldraw. [Contributing.](https://github.com/tldraw/tldraw/blob/main/CONTRIBUTING.md)
+69. Balepur, N. et al. (2026). [(Im)Paired Programming: Coding Agents Improve Productivity but Harm Understanding.](https://arxiv.org/abs/2607.26375)
+70. Borg, M. et al. (2026). [Echoes of AI: Investigating the Downstream Effects of AI Assistants on Software Maintainability.](https://arxiv.org/abs/2507.00788)
+71. Xia, C. S. & Miller, C. (2026). [Do These Violent Delights Have Violent Ends? Measuring the Post-Merge Fate of Agentic Code.](https://arxiv.org/abs/2607.09902)
+72. Storey, M.-A. (2026). [How Generative and Agentic AI Shift Concern from Technical Debt to Cognitive Debt.](https://margaretstorey.com/blog/2026/02/09/cognitive-debt/)
+73. The Go Team (2026). [Go Contributions in the LLM Era.](https://go.dev/blog/llm-era)
 
 [1]: https://x.com/karpathy/status/2019137879310836075 "Karpathy, A. (2025–2026). From 'vibe coding' to 'agentic engineering.'"
 [2]: https://www.nature.com/articles/s41598-025-34350-3 "Nature Scientific Reports (2026). Cybersecurity risks in AI-generated code."
@@ -438,6 +437,11 @@ This framework is intended as a starting point for consultation among NGOs, civi
 [66]: https://prospect.org/2026/09/09/anthropic-artificial-intelligence-surveillance-system-monitor-activists/ "Anthropic Is Building a Predictive Surveillance System to Monitor Activists."
 [67]: https://github.com/ghostty-org/ghostty/blob/main/AI_POLICY.md "Ghostty AI Usage Policy."
 [68]: https://github.com/tldraw/tldraw/blob/main/CONTRIBUTING.md "tldraw: Contributing."
+[69]: https://arxiv.org/abs/2607.26375 "(Im)Paired Programming."
+[70]: https://arxiv.org/abs/2507.00788 "Echoes of AI."
+[71]: https://arxiv.org/abs/2607.09902 "Measuring the Post-Merge Fate of Agentic Code."
+[72]: https://margaretstorey.com/blog/2026/02/09/cognitive-debt/ "Cognitive debt."
+[73]: https://go.dev/blog/llm-era "Go Contributions in the LLM Era."
 
 ## Additional Sources
 
