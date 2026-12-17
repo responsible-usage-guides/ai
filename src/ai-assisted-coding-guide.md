@@ -14,9 +14,7 @@ description: Boundaries, workflows, and expectations for AI-assisted development
 
 **You are the author. You are accountable.**
 
-If you used AI to generate code, documentation, or analysis - and it is wrong, insecure, biased, or breaks something - that is on you. Not the tool. You submitted it. You own it.
-
-This is not punitive. It is the same standard we hold for any tool.
+If you used AI to generate code, documentation, or analysis - and it is wrong, insecure, biased, or breaks something - that is on you, not the tool. It is the same standard we hold for any tool.
 
 Using AI is like delegating work to a junior team member. It can move fast and produce useful output, but it still requires your review, judgment, and sign-off. The final responsibility sits with you.
 
@@ -31,6 +29,7 @@ Using AI is like delegating work to a junior team member. It can move fast and p
 - **Debugging assistance:** Paste an error message and ask for possible causes. Verify before applying. AI often patches the symptom (a retry, a longer timeout, a null check) rather than the cause. If you cannot explain the root cause in a sentence or two, the fix is not done.
 - **Refactoring suggestions:** AI can suggest cleaner patterns. If you only need a small refactor, be explicit about scope - AI has a tendency toward mission creep, and a tightly scoped request can expand quickly if you're not specific.
 - **Splitting PRs into smaller chunks:** Sometimes PRs (particularly those produced by LLMs) can be far too large to properly review. AI can suggest a logical division of code into separate PRs / commits, allowing for easier human review.
+- **Checks you never had time for:** Tracing everything that calls a function before you change it, trying out strange inputs, or writing tests for edge cases. [Used this way][better-slowly], AI can help to improve quality, rather than just produce more code.
 
 ## What AI Is Bad At (Be Cautious Here)
 
@@ -38,14 +37,13 @@ Using AI is like delegating work to a junior team member. It can move fast and p
 - **Security-sensitive code:** AI-generated code frequently has vulnerabilities - missing input validation, insecure defaults, outdated patterns [see study][veracode-genai-security]. All security-relevant code must be manually engineered and reviewed.
 - **Domain-specific logic:** AI often fails on edge cases unique to your domain. _(Example from geospatial: AI routinely mishandles anti-meridian polygon wrapping because it doesn't understand spherical geometry unless explicitly guided.)_ Providing domain-specific context in your prompt can help, but in some cases general models are simply not the right tool for specialized knowledge.
 - **Choosing dependencies:** LLMs frequently generate custom implementations instead of using well-tested libraries. Always ask: does a maintained library already solve this? If yes, use it.
-- **Anything involving beneficiary or sensitive data:** Never paste personal data, donor information, or internal strategy into AI tools. Ensure access restrictions are set when sharing code repositories with agents (including ensuring `.env` files and secrets are not exposed).
 
 ## What AI Must Not Be Used For
 
 - **Submitting code you have not read and understood.** If you cannot explain what it does line by line, do not submit it.
 - **Generating reports or communications** that go to beneficiaries, donors, or partners without human review. AI can draft; a human must finalize.
 - **Replacing your own learning.** If a task is assigned to help you learn a codebase or technology, do the thinking yourself first. Use AI to check your work, not to bypass it.
-- **Feeding sensitive or private data into any AI tool.** This includes names, contact details, health data, financial information, and internal strategy documents.
+- **Feeding sensitive or private data into any AI tool.** This includes names, contact details, health data, financial information, and internal strategy documents. Ensure access restrictions are set when sharing code repositories with agents (including ensuring `.env` files and secrets are not exposed).
 
 ---
 
@@ -53,7 +51,7 @@ Using AI is like delegating work to a junior team member. It can move fast and p
 
 ### 1. Think First, Then Prompt
 
-Before asking AI anything, spend enough time forming your own mental model of the problem. What are the constraints? What approaches come to mind? Trying to answer a question yourself, even imperfectly, before consulting AI produces better understanding and retention.
+Before asking AI anything, spend enough time forming your own mental model of the problem. What are the constraints? What approaches come to mind? Trying to answer a question yourself, even imperfectly, before consulting AI produces better understanding and retention. Jot down your approach in a sentence or two first. For bigger decisions, write a short [decision record](/managing-ai-contributions/#7-thoroughly-document-architectural-decisions).
 
 ### 2. Decide How You Want to Be Assisted
 
@@ -64,7 +62,7 @@ Matching your mode of assistance to the task matters. Some options to consider:
 - **Agentic / autonomous mode:** The AI plans and executes a larger task with less oversight. Use sparingly - see note below.
 - **Review only:** Write your code first, then ask AI to review it. Good for learning and for catching issues before you commit.
 
-> **A note on agentic coding:** As noted in [the ethical framework](/), agentic coding may erode understanding of a codebase and actually reduce productivity. If you use agentic mode, keep tasks small and reviewable, check in regularly, and don't walk away expecting a finished feature. If the agent is struggling after two or three iterations, step in and debug manually rather than looping indefinitely.
+> **A note on agentic coding:** Agents can get you to working code faster, but you may [understand it less][impaired-programming]. If you use agentic mode, keep tasks small and reviewable, check each file instead of hitting 'accept all', and don't walk away expecting a finished feature. If the agent is struggling after two or three iterations, step in and debug manually rather than looping indefinitely.
 
 ### 3. Write a Clear Spec, Not a Vague Request
 
@@ -75,22 +73,21 @@ The more precise your prompt, the more useful the output.
 
 ### 4. Give AI a Way to Verify Its Own Work
 
-Where possible, set the AI up with a feedback loop - a way to run tests, check output, or validate behavior. This significantly improves result quality. Without verification, the AI is guessing. With it, it can iterate until things actually work. This might mean running a test suite, executing a bash command that confirms expected behavior, or checking a UI in a browser. The form of testing matters less than its existence.
+Where possible, set the AI up with a feedback loop - a way to run tests, check output, or validate behavior. This significantly improves result quality. This might mean running a test suite, executing a bash command that confirms expected behavior, or checking a UI in a browser. Where you can, decide the expected results yourself. If AI writes both the code and the tests, they can share the same mistake.
 
 ### 5. Review Everything
 
 - Read every line of generated code.
-- Check that it uses existing project libraries and patterns rather than reinventing solutions (see [prefer existing libraries](#prefer-existing-libraries)).
+- Check that it uses existing project libraries and patterns rather than reinventing solutions.
 - Run the tests. If there are no tests, write them before accepting the code.
 - Ask yourself: "Could I explain this to a colleague?" If not, dig deeper before committing.
 - Ask yourself: "Am I overcomplicating this?". Often a problem is poorly framed & LLMs apply complex patterns to solve them. Perhaps reframing might lead to a simpler solution.
-- Where possible, add detailed comments as to **why** a line of code is needed (not explaining _what_ the line of code does, which should be self-explanatory, and is often what LLMs do).
+- Where possible, write your own comments as to **why** a line of code is needed (not explaining _what_ the line of code does, which should be self-explanatory, and is often what LLMs do). Writing is thinking: [Oxide][oxide-review] treat this as the first step in reviewing your own work.
+- Take breaks. Checking code you didn't write is tiring, and it's easy to wave through something that [only looks fine][checking-fatigue].
 
 ### 6. Keep Changes Small
 
 Do not ask AI to generate an entire feature in one shot. Break work into small, reviewable increments. Smaller steps are easier to steer, easier to understand, and easier to debug. This mirrors good engineering practice regardless of whether AI is involved.
-
-If you catch the AI going in the wrong direction, it's better to catch it early than after it has compounded the mistake across many files.
 
 ### 7. Label AI-Assisted Work
 
@@ -102,11 +99,7 @@ Assisted-by: [tool name, e.g. Claude, Copilot]
 
 Where a project asks for it, say _how much_ was AI-assisted, not just _whether_ it was - see the [AI assistance scale](/managing-ai-contributions/#6-classify-the-level-of-ai-assistance).
 
-This is not about shame. It is about transparency and helping reviewers decide how to use their attention. Several major projects use this convention (LLVM, Drupal, Fedora), but it is not universal: [Kubernetes prohibits AI trailers][k8s-maintainership] and asks for a plain sentence in the PR description instead. When contributing externally, follow the project's own policy.
-
-### 8. Do Not Iterate Blindly
-
-If AI gives you broken code and you keep pasting the error back in hoping it will fix itself - stop. After two or three failed attempts, step back and debug manually. Blindly looping with an AI wastes time and teaches you nothing.
+The aim is to be transparent and help reviewers decide how to use their attention, not to shame anyone. Several major projects use this convention (LLVM, Drupal, Fedora), but it is not universal: [Kubernetes prohibits AI trailers][k8s-maintainership] and asks for a plain sentence in the PR description instead. When contributing externally, follow the project's own policy.
 
 ---
 
@@ -121,15 +114,12 @@ Every PR you submit costs someone time to review. Before submitting AI-assisted 
 - Read the project's contributing guidelines and AI policy (if one exists).
 - Ensure the contribution is high quality, well-tested, and clearly explained.
 - Write the PR description yourself - do not let AI generate it.
-- Be prepared to answer questions about your code during review.
+- Be prepared to answer questions about your code during review, in your own words.
+- Address review comments with small edits. If you regenerate the code, the reviewer has to start again.
 
 ### Do Not Chase Volume
 
-One excellent, well-tested PR is worth more than ten AI-generated patches that each require maintainer effort to evaluate. Quality over quantity. Always.
-
-### Prefer Existing Libraries
-
-LLMs have a strong tendency to generate bespoke implementations rather than using established libraries. Before accepting AI-generated code that solves a common problem, ask: is there an existing library the project already uses for this? If yes, use it.
+One excellent, well-tested PR is worth more than ten AI-generated patches that each require maintainer effort to evaluate.
 
 ### Do Not Use AI for "Good First Issues"
 
@@ -157,10 +147,8 @@ Before merging any AI-generated code, verify:
 AI can make you faster, but it can also make you dependent if you are not deliberate about learning.
 
 - **Space your learning.** Do not cram an entire AI-assisted session into one marathon. Return to the same problem area across multiple days.
-- **Diversify tasks.** If AI is handling the rote work, use the free time for deeper exploration - reading documentation, understanding architecture, reviewing others' code.
 - **Explain what you learned.** After an AI-assisted session, write a short note (even just for yourself) about what you now understand that you did not before.
 - **Maintain manual skills.** Regularly write code, debug problems, and read error messages without AI. Like any skill, it atrophies without practice.
-- **Breadth helps.** The developers getting the best results from AI tools tend to be broadly skilled - able to evaluate whether the AI's choices make sense across the stack, not just in a narrow slice.
 
 ---
 
@@ -190,3 +178,7 @@ This guide should be reviewed every three months or whenever a significant chang
 [owasp-xss]: https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html
 [veracode-genai-security]: https://www.veracode.com/blog/fall-2026-genai-code-security
 [k8s-maintainership]: https://kubernetes.io/blog/2026/06/26/open-source-maintainership-in-the-age-of-ai
+[impaired-programming]: https://arxiv.org/abs/2607.26375
+[oxide-review]: https://rfd.shared.oxide.computer/rfd/0801
+[better-slowly]: https://nolanlawson.com/2026/05/25/using-ai-to-write-better-code-more-slowly/
+[checking-fatigue]: https://cacm.acm.org/news/ai-coding-shifts-cognitive-load-and-hits-developer-productivity/
