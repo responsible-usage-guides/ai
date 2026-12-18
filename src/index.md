@@ -10,7 +10,8 @@ description: A living framework for NGOs, civil society organizations, and missi
 
 _Second draft - last updated Dec 2026_
 
-DOI: [10.5281/zenodo.23482925](https://doi.org/10.5281/zenodo.23482925)
+DOI (all versions): [10.5281/zenodo.23482924](https://doi.org/10.5281/zenodo.23482924)<br>
+This version (2026.12.0): [10.5281/zenodo.25378193](https://doi.org/10.5281/zenodo.25378193)
 
 ---
 
